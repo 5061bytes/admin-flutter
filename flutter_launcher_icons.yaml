@@ -1,0 +1,14 @@
+flutter_launcher_icons:
+  image_path: "build/previews/launcher.png"
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  web:
+    generate: true
+    background_color: "#0A1931"
+    theme_color: "#0A1931"
+  macos:
+    generate: true
+  windows:
+    generate: true
+    icon_size: 256
