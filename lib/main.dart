@@ -7,7 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:karrgo_admin_f/core/app_providers.dart';
 import 'package:karrgo_admin_f/core/navigation/routes.dart';
 import 'package:karrgo_admin_f/core/ui/ui.dart';
-import 'package:karrgo_admin_f/features/session/data/auth_repository.dart';
+import 'package:karrgo_admin_f/network/admin_api.dart';
 import 'package:karrgo_admin_f/features/session/presentation/bloc/session_bloc.dart';
 import 'package:karrgo_admin_f/features/session/presentation/bloc/session_state.dart';
 
@@ -22,13 +22,13 @@ Future<void> main() async {
 }
 
 class KarrgoAdmin extends StatelessWidget {
-  const KarrgoAdmin(this.preferences, {this.storage, super.key});
+  const KarrgoAdmin(this.preferences, {this.storage, this.api, super.key});
+  final AdminApi? api;
   final SharedPreferences preferences;
   final FlutterSecureStorage? storage;
   @override
-  Widget build(BuildContext context) => RepositoryProvider(
-    create: (_) => AuthRepository(storage: storage),
-    dispose: (auth) => auth.dispose(),
+  Widget build(BuildContext context) => MultiRepositoryProvider(
+    providers: repositories(storage: storage, api: api),
     child: MultiBlocProvider(
       providers: providers(preferences),
       child: _Console(preferences),

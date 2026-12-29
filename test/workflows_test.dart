@@ -19,7 +19,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:karrgo_admin_f/features/payments/domain/payment.dart';
 import 'package:karrgo_admin_f/features/payments/presentation/bloc/payments_bloc.dart';
 import 'package:karrgo_admin_f/features/payments/presentation/bloc/payments_event.dart';
-import 'package:karrgo_admin_f/features/session/data/auth_repository.dart';
+import 'package:karrgo_admin_f/features/session/domain/auth_repository.dart';
+import 'package:karrgo_admin_f/features/session/data/auth_repository_impl.dart';
+import 'package:karrgo_admin_f/features/session/data/auth_data_source_impl.dart';
+import 'package:karrgo_admin_f/network/admin_api.dart';
 import 'package:karrgo_admin_f/mock/payment_data.dart';
 import 'package:karrgo_core/core/lan/app_strings.dart' as rider;
 import 'package:karrgo_core/http_util.dart';
@@ -405,31 +408,39 @@ void main() {
       final language = AppCubit();
       addTearDown(language.close);
       language.setLanguage(Lan.ta);
-      final repo = AuthRepository(
-        baseUrl: 'https://admin.example.com',
-        client: HttpUtil.initialize(
-          baseUrl: 'https://admin.example.com',
-          interceptors: [
-            InterceptorsWrapper(
-              onRequest: (r, handler) {
-                requests.add((url: r.uri, body: r.data, headers: r.headers));
-                handler.resolve(
-                  Response(
-                    requestOptions: r,
-                    statusCode: 200,
-                    data: {
-                      'success': true,
-                      'data': {
-                        'accessToken': 'test-access',
-                        'refreshToken': 'test-refresh',
-                        'expiresIn': 60000,
+      final repo = AuthRepositoryImpl(
+        AuthDataSourceImpl(
+          AdminApi(
+            baseUrl: 'https://admin.example.com/admin/api/v1',
+            interceptors: [
+              InterceptorsWrapper(
+                onRequest: (r, handler) {
+                  requests.add((url: r.uri, body: r.data, headers: r.headers));
+                  handler.resolve(
+                    Response(
+                      requestOptions: r,
+                      statusCode: 200,
+                      data: {
+                        'status': true,
+                        'err': null,
+                        'data': {
+                          'accessToken': 'test-access',
+                          'refreshToken': 'test-refresh',
+                          'expiresIn': 60000,
+                          'tokenType': 'Bearer',
+                          'user': {
+                            'email': 'staff@example.com',
+                            'role': 'ADMIN',
+                            'active': true,
+                          },
+                        },
                       },
-                    },
-                  ),
-                );
-              },
-            ),
-          ],
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       );
       addTearDown(repo.dispose);
@@ -446,8 +457,8 @@ void main() {
       expect(requests.last.headers['Accept-Language'], 'en');
       await repo.logout();
       expect(requests.map((r) => r.url.path), [
-        '/api/v1/auth/admin/login',
-        '/api/v1/auth/logout',
+        '/admin/api/v1/auth/admin/login',
+        '/admin/api/v1/auth/logout',
       ]);
       expect(requests.first.body, {
         'email': 'staff@example.com',
@@ -458,20 +469,21 @@ void main() {
     },
   );
   test('Configured sign-in never falls back to sample credentials', () async {
-    final repo = AuthRepository(
-      baseUrl: 'https://admin.example.com',
-      client: HttpUtil.initialize(
-        baseUrl: 'https://admin.example.com',
-        interceptors: [
-          InterceptorsWrapper(
-            onRequest: (r, handler) => handler.reject(
-              DioException(
-                requestOptions: r,
-                response: Response(requestOptions: r, statusCode: 401),
+    final repo = AuthRepositoryImpl(
+      AuthDataSourceImpl(
+        AdminApi(
+          baseUrl: 'https://admin.example.com/admin/api/v1',
+          interceptors: [
+            InterceptorsWrapper(
+              onRequest: (r, handler) => handler.reject(
+                DioException(
+                  requestOptions: r,
+                  response: Response(requestOptions: r, statusCode: 401),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
     addTearDown(repo.dispose);

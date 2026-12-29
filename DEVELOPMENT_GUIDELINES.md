@@ -64,3 +64,7 @@ The app runs as a design backed demo when `KARRGO_API_BASE_URL` is empty. With a
 - For UI changes, inspect the affected Figma frame and check English and Tamil at phone, tablet, and desktop widths. Use `flutter test --dart-define=PREVIEWS=true` to refresh local previews when useful.
 - Build the platforms affected by dependency, asset, or platform configuration changes. The baseline commands are in [README.md](README.md).
 - Update this guide and the README when a pending item becomes implemented or a new development convention is established.
+
+## Gateway integration convention
+
+Use `config/dev.json` or `config/prod.json` with `--dart-define-from-file`. `lib/network/url/urls.dart` owns relative gateway paths; the base URL includes `/admin/api/v1`. Connected features follow presentation → BLoC → domain repository interface → data repository implementation → data-source interface/implementation → `AdminApi`/`karrgo_core` `HttpUtil`. Keep access tokens in memory and refresh credentials in `FlutterSecureStorage`; `SharedPreferences` is for non-sensitive local UI preferences. Backend BFF responses use `status/data/err`. See `progress.md` for connected routes and pending backend features.

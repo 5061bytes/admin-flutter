@@ -31,17 +31,15 @@ The admin app follows the rider app's `AppCubit.setLanguage` pattern and shares 
 
 The app bundles [Noto Sans Tamil](https://github.com/google/fonts/tree/main/ofl/notosanstamil) as a fallback font. Its license is in `assets/fonts/NotoSansTamil-OFL.txt`.
 
-## Connect sign-in
+## Connect the admin gateway
 
-To use the admin login service, set the server origin at build time.
+The development environment is configured in `config/dev.json` for `http://localhost:8080/admin/api/v1`:
 
 ```sh
-flutter run -d chrome --dart-define=KARRGO_API_BASE_URL=https://your-admin-api.example
+flutter run -d chrome --dart-define-from-file=config/dev.json
 ```
 
-A configured build starts at Sign in and disables the demo credentials. It uses `HttpUtil` from `karrgo_core` for `POST /api/v1/auth/admin/login` and `POST /api/v1/auth/logout`. Both requests send the current language (`en` or `ta`) in the `Accept-Language` header. Tokens remain in memory. The app signs out at expiry or on reload. The API must allow the web application's origin for browser requests.
-
-Only authentication uses this server. Operational data, finance decisions, file attachments and theme publication still require backend integration before production use.
+`config/prod.json` contains a placeholder URL; replace it with the deployed HTTPS gateway before a production build. The configured app uses backend login/refresh/logout, pending-driver KYC, declared controls, individual translations and read-only ride ratings through `karrgo_core`. Refresh credentials use secure storage; language/theme preferences use shared preferences. The remaining backend features and validation status are in [`progress.md`](progress.md). A device or emulator needs a reachable gateway address instead of host-only `localhost`.
 
 ## Structure
 

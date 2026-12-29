@@ -1,3 +1,5 @@
+import 'package:karrgo_admin_f/features/administration/presentation/backend_masters.dart';
+import 'package:karrgo_admin_f/features/directory/presentation/backend_directory.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:karrgo_admin_f/features/directory/presentation/directory.dart';
@@ -98,7 +100,9 @@ GoRouter createRouter(
         ),
         GoRoute(
           path: '/drivers',
-          builder: (_, _) => _filtered(const DriversScreen()),
+          builder: (_, _) => session.auth.demo
+              ? _filtered(const DriversScreen())
+              : const PendingKycScreen(),
           routes: [
             GoRoute(
               path: 'new',
@@ -112,7 +116,9 @@ GoRouter createRouter(
         ),
         GoRoute(
           path: '/reviews',
-          builder: (_, _) => _filtered(const ReviewsScreen()),
+          builder: (_, _) => session.auth.demo
+              ? _filtered(const ReviewsScreen())
+              : const RideRatingsScreen(),
         ),
         GoRoute(path: '/themes', builder: (_, _) => const ThemesScreen()),
         GoRoute(
@@ -125,7 +131,9 @@ GoRouter createRouter(
         ),
         GoRoute(
           path: '/language-master',
-          builder: (_, _) => const LanguageManagementScreen(),
+          builder: (_, _) => session.auth.demo
+              ? const LanguageManagementScreen()
+              : const BackendLanguagesScreen(),
         ),
         GoRoute(
           path: '/service-areas',
@@ -137,7 +145,9 @@ GoRouter createRouter(
         ),
         GoRoute(
           path: '/control-master',
-          builder: (_, _) => const ControlMasterScreen(),
+          builder: (_, _) => session.auth.demo
+              ? const ControlMasterScreen()
+              : const BackendControlsScreen(),
         ),
         GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
         GoRoute(path: '/legal', builder: (_, _) => const LegalContentScreen()),

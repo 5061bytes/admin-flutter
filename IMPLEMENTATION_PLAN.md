@@ -148,3 +148,7 @@ The attached original prompt is identical to `REQUIREMENTS.md`. Every numbered r
 - Keep `REQUIREMENTS.md` as the complete product source and do not silently narrow it to the current implementation.
 - Update task statuses and blocker reasons after each implementation session. A missing backend does not block unrelated client work.
 - Do not upgrade demo/local behavior to `COMPLETED` until the required business behavior, server authority, tests, and applicable integrations are present.
+
+## Current gateway integration pass
+
+The supplied `admin-app-integration.md` exposes login/refresh/logout, pending-driver KYC review, controls, individual English/Tamil translations and read-only ride ratings. The app now has environment JSON and a central endpoint registry, a `karrgo_core` HTTP adapter, and feature-scoped UI → BLoC → repository → data-source layers for those routes. Connected screens replace the local control/language/driver/review demos when an API URL is configured. Translation bulk apply and the remaining requirements are still pending; see `progress.md` for the checklist and backend feature inventory. Live gateway acceptance, CORS and production URL are unverified.

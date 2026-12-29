@@ -1,4 +1,33 @@
 abstract final class LanKeys {
+  static const apiConfirm = 'apiConfirm';
+  static const apiSaveConfirm = 'apiSaveConfirm';
+  static const apiDiscard = 'apiDiscard';
+  static const apiClose = 'apiClose';
+  static const apiReload = 'apiReload';
+  static const apiEmpty = 'apiEmpty';
+  static const apiSaved = 'apiSaved';
+  static const apiSavedRefreshFailed = 'apiSavedRefreshFailed';
+  static const apiInvalidFields = 'apiInvalidFields';
+  static const apiNewVersionRequired = 'apiNewVersionRequired';
+  static const apiVersionPending = 'apiVersionPending';
+  static const apiInvalidRideId = 'apiInvalidRideId';
+  static const apiValue = 'apiValue';
+  static const apiVersion = 'apiVersion';
+  static const apiControlsHint = 'apiControlsHint';
+  static const apiLanguageHint = 'apiLanguageHint';
+  static const apiKycReview = 'apiKycReview';
+  static const apiPendingKyc = 'apiPendingKyc';
+  static const apiKycHint = 'apiKycHint';
+  static const apiReject = 'apiReject';
+  static const apiPhoto = 'apiPhoto';
+  static const apiRegistrationDocument = 'apiRegistrationDocument';
+  static const apiDocumentFailed = 'apiDocumentFailed';
+  static const apiRideRatings = 'apiRideRatings';
+  static const apiRatingsHint = 'apiRatingsHint';
+  static const apiLookup = 'apiLookup';
+  static const apiRatingBy = 'apiRatingBy';
+  static const apiRatingTo = 'apiRatingTo';
+
   static const overview = 'overview';
   static const home = 'home';
   static const liveRides = 'liveRides';

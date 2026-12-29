@@ -20,3 +20,12 @@ final class SignOut extends SessionEvent {
 final class SessionExpired extends SessionEvent {
   const SessionExpired();
 }
+
+final class SessionRefreshRequested extends SessionEvent {
+  const SessionRefreshRequested();
+}
+
+final class SessionLifetimeChanged extends SessionEvent {
+  const SessionLifetimeChanged(this.lifetime);
+  final Duration? lifetime;
+}
